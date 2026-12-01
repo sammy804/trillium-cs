@@ -1,3 +1,4 @@
+<!--i added style-->
 <!doctype html>
 <html>
   <head>
@@ -5,6 +6,13 @@
     <title>Your Page</title>
     <div id="box">
       Click to start
+    </div>
+    <div class="bar-chart">
+      <div class="bar" style="--val: 40;">40%</div>
+      <div class="bar" style="--val: 75;">75%</div>
+      <div class="bar" style="--val: 55;">55%</div>
+      <div class="bar" style="--val: 90;">90%</div>
+      <div class="bar" style="--val: 90;">90%</div>
     </div>
     <script>
       var time = 0
@@ -21,7 +29,7 @@
           state = 'tooSoon'
           square.textContent = 'Too soon!'
           square.appendChild(round)
-          square.style.backgroundColor = 'red'
+          square.style.backgroundColor = 'rgb(179,18,18)'
         }
         else if (state === 'result'){
           startRound()
@@ -47,6 +55,7 @@
             localStorage.setItem('best', min)
             bestTime = localStorage.getItem('best')
             square.textContent = `Your times: ${times}\nBest time: ${min} milliseconds\nAverage time: ${average} milliseconds\nClick to start again!`
+            newDiv(10)
           }
         }
         else if (state === 'ready'){
@@ -58,11 +67,17 @@
           startRound()
         }
       }
+      function addDiv(text) {
+        var newDiv = document.createElement('div');
+        newDiv.textContent = text + '%'
+        newDiv.style = '--val: ' + text + ';'
+        document.body.append(newDiv)
+      }
       function startRound() {
         state = 'waiting'
         square.textContent = 'Wait...'
         square.appendChild(round)
-        square.style.backgroundColor = 'yellow'
+        square.style.backgroundColor = 'rgb(214,211,34)'
         var delay = Math.random() * (3000) + 2000
         console.log(delay)
         timeout = setTimeout(goGreen, delay)
@@ -90,12 +105,13 @@
     <style>
       body {
         font-family: system-ui, sans-serif;
+        background-color: rgb(54,54,54);
       }
       #box {
         position: relative;
         width: 80%;
         height: 750px;
-        background-color: rgb(255, 0, 225);
+        background-color: rgb(28, 24, 146);
         align-items: center;
         text-align: center;
         position: fixed;
@@ -105,11 +121,33 @@
         transform: translate(-50%, -50%);
         align-content: center;
         font-size: 35px;
+        border-radius: 50px;
       }
       .floating-text {
         position: absolute;
         transform: translateX(-50%);
       }
+      .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      height: 200px;
+      width: 400px;
+      padding: 20px;
+    }
+    .bar {
+      flex: 1;
+      height: calc(var(--val) * 1%);
+      background-color: #10b981;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      color: white;
+      font-size: 14px;
+      padding-bottom: 6px;
+      border-radius: 4px 4px 0 0;
+    }
     </style>
   </head>
 </html>
