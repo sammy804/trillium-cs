@@ -55,7 +55,9 @@
             localStorage.setItem('best', min)
             bestTime = localStorage.getItem('best')
             square.textContent = `Your times: ${times}\nBest time: ${min} milliseconds\nAverage time: ${average} milliseconds\nClick to start again!`
-            newDiv(10)
+            for (i of times){
+              addDiv(i)
+            }
           }
         }
         else if (state === 'ready'){
@@ -71,6 +73,7 @@
         var newDiv = document.createElement('div');
         newDiv.textContent = text + '%'
         newDiv.style = '--val: ' + text + ';'
+        newDiv.className = 'bar'
         document.body.append(newDiv)
       }
       function startRound() {
