@@ -22,6 +22,7 @@
       var times = []
       const square = document.getElementById("box")
       const round = document.createElement("span")
+      const chart = document.querySelector(".bar-chart")
       console.log(square)
       function handleClick() {
         if (state === 'waiting'){
@@ -71,10 +72,10 @@
       }
       function addDiv(text) {
         var newDiv = document.createElement('div');
-        newDiv.textContent = text + '%'
-        newDiv.style = '--val: ' + text + ';'
+        newDiv.textContent = `${text}`
+        newDiv.style = `--val: ${text};`
         newDiv.className = 'bar'
-        document.body.append(newDiv)
+        chart.appendChild(newDiv)
       }
       function startRound() {
         state = 'waiting'
