@@ -73,7 +73,7 @@
       function addDiv(text) {
         var newDiv = document.createElement('div');
         newDiv.textContent = `${text}`
-        newDiv.style = `--val: ${text};`
+        newDiv.style = `--val: ${text/10};`
         newDiv.className = 'bar'
         chart.appendChild(newDiv)
       }
@@ -134,12 +134,15 @@
       .bar-chart {
       display: flex;
       z-index: 1;
-      position: relative;
+      position: fixed;
       align-items: flex-end;
       gap: 16px;
       height: 200px;
       width: 400px;
       padding: 20px;
+      bottom: 65%;
+      left: 50%;
+      transform: translateX(-200px);
     }
     .bar {
       flex: 1;
